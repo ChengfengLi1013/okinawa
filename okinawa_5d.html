@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>沖繩五天四夜親子行程</title>
+<style>
+  @page { size: A4; margin: 12mm 10mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans CJK TC", "Noto Sans CJK HK", sans-serif;
+    color: #2c3e50;
+    line-height: 1.5;
+    font-size: 11pt;
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #0288d1 0%, #26c6da 60%, #4dd0e1 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .cover h1 {
+    font-size: 24pt;
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+  }
+  .cover .subtitle { font-size: 11.5pt; opacity: 0.95; font-weight: 500; }
+  .cover .dates { font-size: 10.5pt; margin-top: 3px; opacity: 0.92; }
+
+  /* 日期快覽列 */
+  .quickbar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .qday {
+    background: #fff;
+    border: 1.5px solid #b3e5fc;
+    border-radius: 9px;
+    padding: 9px 8px 10px 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .qday::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #ff7043, #ffab40);
+  }
+  .qday.d1::before { background: linear-gradient(90deg, #42a5f5, #64b5f6); }
+  .qday.d2::before { background: linear-gradient(90deg, #66bb6a, #81c784); }
+  .qday.d3::before { background: linear-gradient(90deg, #ab47bc, #ce93d8); }
+  .qday.d4::before { background: linear-gradient(90deg, #ffa726, #ffb74d); }
+  .qday.d5::before { background: linear-gradient(90deg, #ef5350, #e57373); }
+
+  .qday .qhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+  .qday .qdaynum {
+    font-size: 9pt;
+    font-weight: 800;
+    color: #0288d1;
+    letter-spacing: 1px;
+  }
+  .qday .qdate {
+    font-size: 11pt;
+    font-weight: 800;
+    color: #263238;
+  }
+  .qday .qweek {
+    font-size: 8.5pt;
+    color: #607d8b;
+    margin-left: 2px;
+  }
+  .qday .qweather {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin: 4px 0 5px 0;
+    padding: 4px 4px;
+    background: #f5fafc;
+    border-radius: 5px;
+  }
+  .qday .qicon { font-size: 16pt; line-height: 1; }
+  .qday .qtemp {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #d84315;
+    line-height: 1.1;
+  }
+  .qday .qtemp .lo { color: #1976d2; font-weight: 600; }
+  .qday .qrain {
+    font-size: 8pt;
+    color: #0277bd;
+    margin-top: 1px;
+  }
+  .qday .qtheme {
+    font-size: 8.5pt;
+    color: #455a64;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  /* 資訊卡 */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .info-card {
+    background: #f5fafc;
+    border-left: 4px solid #0288d1;
+    padding: 9px 11px;
+    border-radius: 5px;
+  }
+  .info-card .label {
+    font-size: 8.5pt;
+    color: #0288d1;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .info-card .content {
+    font-size: 9.5pt;
+    line-height: 1.55;
+    color: #37474f;
+  }
+  .info-card .content b { color: #01579b; }
+
+  /* 天氣提示卡 */
+  .weather-note {
+    background: linear-gradient(90deg, #e3f2fd 0%, #e1f5fe 100%);
+    border-left: 3px solid #0288d1;
+    padding: 7px 12px;
+    font-size: 9pt;
+    color: #01579b;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+  .weather-note b { color: #d84315; }
+
+  /* Day section */
+  .day {
+    margin-bottom: 13px;
+    page-break-inside: avoid;
+  }
+  .day-header {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(90deg, #ff7043 0%, #ffab40 100%);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 7px 7px 0 0;
+  }
+  .day-badge {
+    background: #fff;
+    color: #ff5722;
+    font-weight: 900;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13pt;
+    margin-right: 11px;
+  }
+  .day-title { font-size: 13pt; font-weight: 800; }
+  .day-date { font-size: 9.5pt; opacity: 0.95; margin-top: 1px; }
+  .day-body {
+    background: #fff;
+    border: 1px solid #ffccbc;
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    padding: 8px 6px;
+  }
+  .timeline { padding-left: 6px; }
+  .item {
+    display: grid;
+    grid-template-columns: 70px 22px 1fr;
+    gap: 6px;
+    padding: 6px 4px;
+    align-items: flex-start;
+  }
+  .item + .item { border-top: 1px dashed #ffe0b2; }
+  .time {
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #d84315;
+    padding-top: 2px;
+    text-align: right;
+  }
+  .dot-col { text-align: center; padding-top: 5px; }
+  .dot {
+    width: 10px; height: 10px;
+    background: #ff7043;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 1.5px #ff7043;
+    display: inline-block;
+  }
+  .dot.meal { background: #66bb6a; box-shadow: 0 0 0 1.5px #66bb6a; }
+  .dot.hotel { background: #ab47bc; box-shadow: 0 0 0 1.5px #ab47bc; }
+  .dot.transport { background: #29b6f6; box-shadow: 0 0 0 1.5px #29b6f6; }
+  .item .name {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #263238;
+  }
+  .item .name .tag {
+    display: inline-block;
+    background: #fff3e0;
+    color: #e65100;
+    font-size: 8pt;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-left: 5px;
+  }
+  .item .name .tag.meal { background: #e8f5e9; color: #2e7d32; }
+  .item .name .tag.hotel { background: #f3e5f5; color: #6a1b9a; }
+  .item .name .tag.transport { background: #e1f5fe; color: #0277bd; }
+  .item .note {
+    font-size: 9.5pt;
+    color: #546e7a;
+    margin-top: 2px;
+    line-height: 1.45;
+  }
+
+  .summary-section {
+    margin-top: 8px;
+    page-break-inside: avoid;
+  }
+  .summary-title {
+    background: linear-gradient(90deg, #5e35b1 0%, #7e57c2 100%);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 7px 7px 0 0;
+    font-size: 12.5pt;
+    font-weight: 800;
+  }
+  table.summary {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #d1c4e9;
+    border-top: none;
+    border-radius: 0 0 7px 7px;
+    overflow: hidden;
+  }
+  table.summary th {
+    background: #ede7f6;
+    color: #4527a0;
+    font-size: 9.5pt;
+    padding: 7px 8px;
+    text-align: left;
+    border-bottom: 1px solid #d1c4e9;
+  }
+  table.summary td {
+    padding: 7px 8px;
+    font-size: 9.5pt;
+    color: #37474f;
+    border-bottom: 1px solid #ede7f6;
+    vertical-align: top;
+  }
+  table.summary tr:last-child td { border-bottom: none; }
+  table.summary td.day-cell {
+    font-weight: 800;
+    color: #5e35b1;
+    width: 8%;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    margin: 4px 4px 10px 4px;
+    font-size: 9pt;
+    color: #546e7a;
+    flex-wrap: wrap;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .legend .lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .footer-note {
+    margin-top: 12px;
+    background: #fff8e1;
+    border-left: 3px solid #ffc107;
+    padding: 8px 12px;
+    font-size: 9pt;
+    color: #6d4c00;
+    border-radius: 4px;
+  }
+  .footer-note b { color: #e65100; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>🌺 沖繩 5 天 4 夜親子行程</h1>
+  <div class="subtitle">DMM水族館 ・ 美麗海 ・ 古宇利島 ・ 美國村 ・ 國際通</div>
+  <div class="dates">📅 2026/06/14 (日) — 2026/06/18 (四) ・ 沖繩那霸</div>
+</div>
+
+<!-- 日期快覽列（含動態天氣） -->
+<div class="quickbar" id="quickbar">
+  <div class="qday d1" data-date="2026-06-14">
+    <div class="qhead">
+      <span class="qdaynum">DAY 1</span>
+      <span><span class="qdate">6/14</span><span class="qweek">日</span></span>
+    </div>
+    <div class="qweather">
+      <span class="qicon">⛅</span>
+      <span class="qtemp"><span class="hi">30°</span>/<span class="lo">26°</span></span>
+    </div>
+    <div class="qrain">💧 60%</div>
+    <div class="qtheme">抵達那霸</div>
+  </div>
+  <div class="qday d2" data-date="2026-06-15">
+    <div class="qhead">
+      <span class="qdaynum">DAY 2</span>
+      <span><span class="qdate">6/15</span><span class="qweek">一</span></span>
+    </div>
+    <div class="qweather">
+      <span class="qicon">🌧️</span>
+      <span class="qtemp"><span class="hi">29°</span>/<span class="lo">25°</span></span>
+    </div>
+    <div class="qrain">💧 70%</div>
+    <div class="qtheme">DMM ＋ 港川 ＋ 美國村</div>
+  </div>
+  <div class="qday d3" data-date="2026-06-16">
+    <div class="qhead">
+      <span class="qdaynum">DAY 3</span>
+      <span><span class="qdate">6/16</span><span class="qweek">二</span></span>
+    </div>
+    <div class="qweather">
+      <span class="qicon">☀️</span>
+      <span class="qtemp"><span class="hi">31°</span>/<span class="lo">26°</span></span>
+    </div>
+    <div class="qrain">💧 40%</div>
+    <div class="qtheme">北部美麗海 ＋ 古宇利</div>
+  </div>
+  <div class="qday d4" data-date="2026-06-17">
+    <div class="qhead">
+      <span class="qdaynum">DAY 4</span>
+      <span><span class="qdate">6/17</span><span class="qweek">三</span></span>
+    </div>
+    <div class="qweather">
+      <span class="qicon">⛅</span>
+      <span class="qtemp"><span class="hi">30°</span>/<span class="lo">26°</span></span>
+    </div>
+    <div class="qrain">💧 50%</div>
+    <div class="qtheme">玩水 ＋ PARCO ＋ 還車</div>
+  </div>
+  <div class="qday d5" data-date="2026-06-18">
+    <div class="qhead">
+      <span class="qdaynum">DAY 5</span>
+      <span><span class="qdate">6/18</span><span class="qweek">四</span></span>
+    </div>
+    <div class="qweather">
+      <span class="qicon">🌧️</span>
+      <span class="qtemp"><span class="hi">29°</span>/<span class="lo">25°</span></span>
+    </div>
+    <div class="qrain">💧 65%</div>
+    <div class="qtheme">泳池 ＋ 國際通 ＋ 回程</div>
+  </div>
+</div>
+
+<div class="weather-note" id="weatherNote">
+  <b>☔ 天氣參考：</b> 6 月為沖繩梅雨季尾聲～夏季交接，多午後陣雨、偶雷雨。建議備折傘、防曬、輕便雨衣。
+  <span id="weatherStatus" style="margin-left:8px; color:#0288d1;">⏳ 載入即時預報中…</span>
+</div>
+
+<div class="info-grid">
+  <div class="info-card">
+    <div class="label">✈️ 航班資訊</div>
+    <div class="content">
+      <b>去程</b> 6/14(日)<br>桃園 14:50 → 那霸 17:30<br>
+      <b>回程</b> 6/18(四)<br>那霸 16:45 → 桃園 17:20
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="label">🚗 OTS 租車</div>
+    <div class="content">
+      <b>取車</b> 6/14 (日) 19:00<br>那霸機場 OTS 店<br>
+      <b>還車</b> 6/17 (三) 18:00<br>那霸機場 OTS 店
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="label">🏨 住宿安排</div>
+    <div class="content">
+      <b>D1-D2</b> 那霸機場新常態公寓<br>
+      <b>D2-D4</b> 海濱美濱公寓<br>
+      <b>D4-D5</b> Hotel Ocean
+    </div>
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="lg-dot" style="background:#ff7043"></span>景點</span>
+  <span><span class="lg-dot" style="background:#66bb6a"></span>餐飲</span>
+  <span><span class="lg-dot" style="background:#ab47bc"></span>住宿</span>
+  <span><span class="lg-dot" style="background:#29b6f6"></span>交通／其他</span>
+</div>
+
+<!-- DAY 1 -->
+<div class="day">
+  <div class="day-header">
+    <div class="day-badge">1</div>
+    <div>
+      <div class="day-title">抵達那霸</div>
+      <div class="day-date">6/14 (日) ・ 機場入境 + 公寓自炊</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="item">
+        <div class="time">14:50</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">桃園機場 起飛 <span class="tag transport">航班</span></div>
+          <div class="note">17:30 抵達那霸機場</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">19:00</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">OTS 那霸機場店 取車 <span class="tag transport">租車</span></div>
+          <div class="note">搭接駁巴士到 OTS 辦理租車手續</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">20:00</div>
+        <div class="dot-col"><span class="dot hotel"></span></div>
+        <div>
+          <div class="name">那霸機場新常態公寓 Check-in <span class="tag hotel">住宿</span></div>
+          <div class="note">附近超市採買 → 公寓廚房料理晚餐（6/15 10:00 退房）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day">
+  <div class="day-header">
+    <div class="day-badge">2</div>
+    <div>
+      <div class="day-title">南部 DMM ＋ 港川 ＋ 美國村</div>
+      <div class="day-date">6/15 (一) ・ 南部一日遊 + 美國村漫遊</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="item">
+        <div class="time">09:00</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">出發前往 DMM（約 15 分鐘）<span class="tag transport">移動</span></div>
+          <div class="note">公寓早餐自理</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">09:30 – 11:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">DMM かりゆし水族館 <span class="tag">⭐ 4.1</span></div>
+          <div class="note">企鵝、樹懶、水母柱！早上人最少，寶寶近距離看動物最開心。9:00–19:00。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">11:00 – 12:30</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">沖繩麵 EIBUN（午餐）<span class="tag meal">⭐ 4.3</span></div>
+          <div class="note">那霸市內，湯頭清淡適合寶寶；備案：附近其他沖繩麵店</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">13:30 – 15:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">港川外人住宅 <span class="tag">⭐ 4.0</span></div>
+          <div class="note">美式老屋改建小店，散步拍照，地面平坦好推車，停留 1–1.5 小時</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">15:00 – 16:30</div>
+        <div class="dot-col"><span class="dot hotel"></span></div>
+        <div>
+          <div class="name">海濱美濱公寓 Check-in <span class="tag hotel">住宿</span></div>
+          <div class="note">15:00 入住，卸行李讓寶寶休息補眠</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">17:30 – 19:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">美國村 傍晚散步 <span class="tag">⭐ 4.3</span></div>
+          <div class="note">步行即到！Blue Seal 冰淇淋、沿海步道，傍晚燈光漂亮。10:00–22:00。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">19:30</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">晚餐：燒肉道樂 北谷店 或公寓自煮 <span class="tag meal">⭐ 4.4</span></div>
+          <div class="note">美國村內，沖繩高級和牛燒肉</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">餐後</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">AEON 北谷店 採購 <span class="tag transport">補貨</span></div>
+          <div class="note">買 Day 3 早餐 ＋ 北部便當食材 ＋ Day 3 晚上自炊食材，一次搞定！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day">
+  <div class="day-header">
+    <div class="day-badge">3</div>
+    <div>
+      <div class="day-title">北部大日：美麗海 ＋ Shinmei Coffee ＋ 古宇利島</div>
+      <div class="day-date">6/16 (二) ・ 衝刺北部三大景點</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="item">
+        <div class="time">07:30</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">出發北上（車程約 1.5 小時）<span class="tag transport">移動</span></div>
+          <div class="note">公寓自理早餐 + 帶便當上路，備案：珀塔瑪豬肉蛋飯糰</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">08:30 – 11:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">美麗海水族館 <span class="tag">⭐ 4.6</span></div>
+          <div class="note">開館即入場。黑潮之海鯨鯊水槽 + 免費海豚秀（查當日場次）+ 海龜池，全程可推嬰兒車。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">11:30 – 12:00</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">Shinmei Coffee <span class="tag meal">⭐ 4.5</span></div>
+          <div class="note">黑糖拿鐵 ＋ 黑糖冰淇淋，站著喝 20 分鐘即可。10:00–16:30。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">12:30 – 13:30</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">古宇利蝦蝦飯（午餐）<span class="tag meal">⭐ 4.3</span></div>
+          <div class="note">11:00–16:00，15:30 前務必到！蝦肉去殼清淡，寶寶可以吃。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">14:00 – 15:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">古宇利島 跨橋兜風 + 海景散步 <span class="tag">⭐ 4.7</span></div>
+          <div class="note">碧藍大橋超美，帶寶寶找樹蔭乘涼走走</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">16:30</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">南下回美濱公寓（約 1.5 小時）<span class="tag transport">移動</span></div>
+          <div class="note">—</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">晚餐</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">公寓廚房自炊 <span class="tag meal">自煮</span></div>
+          <div class="note">用昨晚採購食材。開了一整天長途車，簡單料理最放鬆！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 4 -->
+<div class="day">
+  <div class="day-header">
+    <div class="day-badge">4</div>
+    <div>
+      <div class="day-title">美濱玩水 ＋ PARCO CITY 購物 ＋ 還車</div>
+      <div class="day-date">6/17 (三) ・ 玩水放電 + 大採購</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="item">
+        <div class="time">09:00 – 11:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">北谷公園海灘踏水 <span class="tag">⭐ 4.4</span></div>
+          <div class="note">帶充氣圈，讓寶寶玩個過癮！</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">11:00</div>
+        <div class="dot-col"><span class="dot hotel"></span></div>
+        <div>
+          <div class="name">退房 → Hotel Ocean 寄放行李 <span class="tag hotel">中轉</span></div>
+          <div class="note">不帶行李去購物輕鬆很多</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">12:00</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">敘敘苑 浦添 PARCO CITY 店（午餐）<span class="tag meal">⭐ 4.2</span></div>
+          <div class="note">商業午餐套餐 + 海景燒肉</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">13:30 – 17:30</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">PARCO CITY 浦添 購物 4-5 小時 <span class="tag">⭐ 4.3</span></div>
+          <div class="note">Uniqlo、GU、MUJI、唐吉軻德、藥妝、超市，一次掃齊</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">17:30</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">開車到 OTS 那霸機場店 還車 <span class="tag transport">還車</span></div>
+          <div class="note">18:00 前到。從 Hotel Ocean 約 20 分鐘</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">18:30</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">搭計程車回 Hotel Ocean <span class="tag transport">回飯店</span></div>
+          <div class="note">約 ¥1,500 / 15 分鐘</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">入住</div>
+        <div class="dot-col"><span class="dot hotel"></span></div>
+        <div>
+          <div class="name">Hotel Ocean 正式入住，整理戰利品 <span class="tag hotel">⭐ 4.5</span></div>
+          <div class="note">親子飯店，免費零食飲料、兒童遊戲區。晚餐：飯店周邊隨興或飯店內享用。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 5 -->
+<div class="day">
+  <div class="day-header">
+    <div class="day-badge">5</div>
+    <div>
+      <div class="day-title">悠閒早餐 ＋ 泳池 ＋ 國際通 ＋ 回程</div>
+      <div class="day-date">6/18 (四) ・ 飯店耍廢 + 國際通最後掃貨</div>
+    </div>
+  </div>
+  <div class="day-body">
+    <div class="timeline">
+      <div class="item">
+        <div class="time">早餐</div>
+        <div class="dot-col"><span class="dot meal"></span></div>
+        <div>
+          <div class="name">Hotel Ocean 自助早餐 <span class="tag meal">飯店</span></div>
+          <div class="note">慢慢吃，不趕時間！</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">09:00 – 11:00</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">Hotel Ocean 泳池 <span class="tag">飯店設施</span></div>
+          <div class="note">最後玩水時光！寶寶最後放電。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">11:00</div>
+        <div class="dot-col"><span class="dot hotel"></span></div>
+        <div>
+          <div class="name">退房，行李寄放大廳 <span class="tag hotel">退房</span></div>
+          <div class="note">—</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">11:30 – 13:30</div>
+        <div class="dot-col"><span class="dot"></span></div>
+        <div>
+          <div class="name">國際通 最後掃貨 + 午餐 <span class="tag">⭐ 4.4</span></div>
+          <div class="note">紅芋塔、ちんすこう、藥妝最後補貨。午餐：暖暮拉麵國際通店 或 沖繩麵收尾。</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">14:00</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">取行李，叫計程車前往那霸機場 <span class="tag transport">移動</span></div>
+          <div class="note">約 15 分鐘</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">14:30</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">抵達那霸機場，辦理登機 <span class="tag transport">登機</span></div>
+          <div class="note">—</div>
+        </div>
+      </div>
+      <div class="item">
+        <div class="time">16:45</div>
+        <div class="dot-col"><span class="dot transport"></span></div>
+        <div>
+          <div class="name">起飛返台！<span class="tag transport">航班</span></div>
+          <div class="note">17:20 抵達桃園</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="summary-section">
+  <div class="summary-title">📊 五天一覽表</div>
+  <table class="summary">
+    <thead>
+      <tr>
+        <th style="width:8%">天數</th>
+        <th style="width:24%">主題</th>
+        <th style="width:48%">餐食 (早 / 午 / 晚)</th>
+        <th style="width:20%">住宿</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="day-cell">D1</td>
+        <td>抵達那霸</td>
+        <td>早：台灣摩斯 / 午：機場餐廳 / 晚：超市晚餐 (7-11 或 AEON 那霸店)</td>
+        <td>那霸機場新常態公寓</td>
+      </tr>
+      <tr>
+        <td class="day-cell">D2</td>
+        <td>DMM ＋ 港川 ＋ 美國村</td>
+        <td>早：自理或便利商店 / 午：沖繩麵 EIBUN / 晚：燒肉道樂 北谷店</td>
+        <td>那霸機場新常態公寓</td>
+      </tr>
+      <tr>
+        <td class="day-cell">D3</td>
+        <td>北部美麗海（便當午餐）</td>
+        <td>早：TAMAGO 珀塔瑪豬肉蛋飯糰 / 午：古宇利蝦蝦飯 / 晚：超市自煮</td>
+        <td>海濱美濱公寓</td>
+      </tr>
+      <tr>
+        <td class="day-cell">D4</td>
+        <td>玩水 ＋ PARCO 購物 ＋ 還車</td>
+        <td>早：飯店可頌+自煮 / 午：敘敘苑 PARCO / 晚：飯店周邊</td>
+        <td>Hotel Ocean</td>
+      </tr>
+      <tr>
+        <td class="day-cell">D5</td>
+        <td>泳池 ＋ 國際通 ＋ 回程</td>
+        <td>早：Hotel Ocean 自助早餐 / 午：暖暮拉麵 國際通 / 晚：台灣</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer-note">
+  <b>💡 小提醒：</b>
+  各景點與住宿地圖請對照訊息中提供的互動地圖；自駕請隨身備好國際駕照+台灣駕照正本；
+  美麗海水族館建議當日確認海豚秀場次；6/17 還車前先加滿油（OTS 對面有加油站）。
+  <b>祝旅途愉快！</b>
+</div>
+
+<script>
+// 動態抓取沖繩那霸 6/14-6/18 真實天氣預報
+// Open-Meteo 免費 API（無需 API key）
+(async function() {
+  const status = document.getElementById('weatherStatus');
+  try {
+    const url = 'https://api.open-meteo.com/v1/forecast?latitude=26.2124&longitude=127.6809' +
+                '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max' +
+                '&timezone=Asia/Tokyo&start_date=2026-06-14&end_date=2026-06-18';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('預報資料尚未開放（距離出發日仍超過 16 天）');
+    const data = await res.json();
+    const dates = data.daily.time;
+    const codes = data.daily.weather_code;
+    const tmax = data.daily.temperature_2m_max;
+    const tmin = data.daily.temperature_2m_min;
+    const rain = data.daily.precipitation_probability_max;
+
+    // WMO 天氣代碼對照
+    function codeToIcon(c) {
+      if (c === 0) return '☀️';
+      if (c <= 2) return '🌤️';
+      if (c === 3) return '☁️';
+      if (c === 45 || c === 48) return '🌫️';
+      if (c >= 51 && c <= 57) return '🌦️';
+      if (c >= 61 && c <= 67) return '🌧️';
+      if (c >= 71 && c <= 77) return '❄️';
+      if (c >= 80 && c <= 82) return '🌧️';
+      if (c >= 95) return '⛈️';
+      return '⛅';
+    }
+
+    dates.forEach((date, i) => {
+      const card = document.querySelector(`.qday[data-date="${date}"]`);
+      if (!card) return;
+      card.querySelector('.qicon').textContent = codeToIcon(codes[i]);
+      card.querySelector('.hi').textContent = Math.round(tmax[i]) + '°';
+      card.querySelector('.lo').textContent = Math.round(tmin[i]) + '°';
+      card.querySelector('.qrain').textContent = '💧 ' + (rain[i] ?? '—') + '%';
+    });
+    const updated = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+    status.innerHTML = '✅ 即時預報已更新（' + updated + '）資料來源 Open-Meteo';
+    status.style.color = '#2e7d32';
+  } catch (e) {
+    status.innerHTML = '⚠️ ' + e.message + '，目前顯示為 6 月沖繩季節參考天氣';
+    status.style.color = '#d84315';
+  }
+})();
+</script>
+
+</body>
+</html>
